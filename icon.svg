@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#1A1B20"/>
+  <rect x="64" y="120" width="384" height="272" rx="22" fill="#F8F5EE"/>
+  <!-- Key dividers -->
+  <line x1="160" y1="120" x2="160" y2="392" stroke="#D5CFC4" stroke-width="6"/>
+  <line x1="256" y1="120" x2="256" y2="392" stroke="#D5CFC4" stroke-width="6"/>
+  <line x1="352" y1="120" x2="352" y2="392" stroke="#D5CFC4" stroke-width="6"/>
+  <!-- Black keys -->
+  <rect x="130" y="120" width="56" height="168" rx="10" fill="#1E1F24"/>
+  <rect x="228" y="120" width="56" height="168" rx="10" fill="#1E1F24"/>
+  <rect x="326" y="120" width="56" height="168" rx="10" fill="#1E1F24"/>
+  <!-- Gold accent glow on a key -->
+  <circle cx="208" cy="340" r="18" fill="#E2B45A"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "name": "指尖钢琴 · 互动练琴与隐谱背弹",
+  "short_name": "指尖钢琴",
+  "description": "多音色虚拟钢琴键盘，内置 10 首经典曲谱，支持跟弹引导、一键隐藏乐谱盲弹训练与示范播放。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

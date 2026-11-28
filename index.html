@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141519" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="指尖钢琴" />
+  <title>指尖钢琴 · 跟弹与隐谱背弹</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.svg" alt="" class="brand-icon" />
+        <h1>指尖钢琴</h1>
+      </div>
+      <div class="toolbar-group">
+        <select id="timbreSelect" class="select-pill" aria-label="音色选择">
+          <option value="grand">🎹 经典钢琴</option>
+          <option value="epiano">⚡ 电钢琴</option>
+          <option value="musicbox">✨ 八音盒</option>
+        </select>
+        <button id="sustainBtn" class="btn active" type="button">延音</button>
+        <button id="labelsBtn" class="btn active" type="button">键名</button>
+      </div>
+    </header>
+
+    <section class="practice-bar">
+      <button id="songPickerBtn" class="song-picker-btn" type="button">
+        <span>🎵 <span id="currentSongTitle">小星星</span></span>
+        <span id="currentSongSub" class="song-sub">★ ▾</span>
+      </button>
+
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="follow" type="button">🎯 跟弹</button>
+        <button class="mode-tab" data-mode="blind" type="button">👁 隐谱背弹</button>
+        <button class="mode-tab" data-mode="free" type="button">🎹 自由</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="demoBtn" class="btn" type="button">▶ 示范</button>
+        <select id="speedSelect" class="select-pill" aria-label="示范速度">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+        <button id="restartBtn" class="btn" type="button">↻ 重头</button>
+      </div>
+    </section>
+
+    <section class="score-stage">
+      <div id="scoreMetaRow" class="score-meta">
+        <div class="score-stats">
+          <span>进度 <strong id="progressText">0 / 0</strong></span>
+          <span>准确率 <strong id="accText">100%</strong></span>
+          <span>连击 <strong id="streakText">0</strong></span>
+        </div>
+        <button id="peekBtn" class="btn" type="button" hidden>👁 偷看下一音</button>
+      </div>
+
+      <div id="progressTrack" class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div id="scoreRibbonWrap" class="score-ribbon-wrap">
+        <div id="scoreRibbon" class="score-ribbon"></div>
+        <div id="blindVeil" class="blind-veil" hidden>
+          <div class="blind-title">乐谱已隐藏 · 隐谱背弹模式</div>
+          <div class="blind-sub">凭记忆弹奏整首曲子，卡壳时可点右上角「偷看下一音」</div>
+        </div>
+      </div>
+
+      <div id="freeBanner" class="free-banner" hidden>
+        <div id="lastPlayedNote" class="last-played">♪</div>
+        <div>自由演奏模式 · 点击琴键或使用电脑键盘弹奏（A-K / W-P）</div>
+      </div>
+    </section>
+
+    <section id="pianoWrap" class="piano-wrap" aria-label="钢琴键盘">
+      <div id="pianoKeys" class="piano-keys"></div>
+    </section>
+  </div>
+
+  <!-- Song Picker Modal -->
+  <div id="songModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>🎼 选择曲谱</h2>
+        <button id="closeSongModal" class="btn" type="button">关闭</button>
+      </div>
+      <div id="songList" class="song-list"></div>
+    </div>
+  </div>
+
+  <!-- Song Complete Modal -->
+  <div id="winModal" class="modal-backdrop" hidden>
+    <div class="modal-card win-card" role="dialog" aria-modal="true">
+      <div id="winIcon" class="win-icon">🎉</div>
+      <h2 id="winTitle" style="margin:0;font-family:var(--font-serif);">演奏完成！</h2>
+      <p id="winStats" class="win-stats">准确率 100%</p>
+      <div class="win-actions">
+        <button id="winReplayBtn" class="btn" type="button">再弹一遍</button>
+        <button id="winBlindBtn" class="btn gold" type="button">挑战隐谱背弹</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/synth.js"></script>
+  <script src="./js/songs.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
